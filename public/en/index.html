@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Darsa Solutions — iDüken, ToiApp, Bota</title>
-<meta name="description" content="DARSA Solutions LLP: iDüken runs a shop&#x27;s till and stock, ToiApp gathers everything for a toi in your city, Bota is an AI agent inside 1C. Kazakhstan, tenge, Kazakh and Russian.">
+<title>Darsa Solutions — iDüken, ToiApp, Bota, PassSport.KZ</title>
+<meta name="description" content="DARSA Solutions LLP: iDüken runs a shop&#x27;s till and stock, ToiApp gathers everything for a toi in your city, Bota is an AI agent inside 1C, PassSport.KZ handles sports club memberships. Kazakhstan, tenge, Kazakh and Russian.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbf9f4">
 <link rel="canonical" href="https://darsa.kz/en/">
@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://darsa.kz/en/">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Darsa Solutions — software for business in Kazakhstan">
-<meta property="og:description" content="A shop&#x27;s till and stock, everything for a toi, an AI agent inside 1C.">
+<meta property="og:description" content="A shop&#x27;s till and stock, everything for a toi, an AI agent inside 1C, sports club memberships.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +34,7 @@
   --duken:#c1480b;
   --toi:#b31c44;
   --bota:#0f6a52;
+  --sport:#1f4e8c;
   --invert-bg:#121216;
   --invert-text:#fbf9f4;
   --invert-mute:#b8b4ab;
@@ -55,6 +56,7 @@
   --duken:#b8460d;
   --toi:#9c1a3c;
   --bota:#0d5a46;
+  --sport:#1b4378;
   --invert-bg:#1e1c25;
   --invert-text:#f3f0e9;
   --invert-mute:#a9a49b;
@@ -72,6 +74,7 @@
     --duken:#b8460d;
     --toi:#9c1a3c;
     --bota:#0d5a46;
+    --sport:#1b4378;
     --invert-bg:#1e1c25;
     --invert-text:#f3f0e9;
     --invert-mute:#a9a49b;
@@ -127,19 +130,21 @@ a{color:inherit}
 /* hero */
 .hero{padding:clamp(32px,6vw,72px) 0 0}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 24px}
-h1{font-size:clamp(36px,7vw,72px);line-height:1;max-width:680px}
+h1{font-size:clamp(36px,7vw,72px);line-height:1;max-width:760px}
 h1 em{font-style:normal;display:block}
 .hero .sub{max-width:600px;font-size:18px;color:var(--text-2);margin:24px 0 32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
 .proof{display:flex;flex-wrap:wrap;gap:8px 24px;margin:32px 0 40px;padding:0;list-style:none;font-family:var(--mono);font-size:12px;color:var(--mute)}
-.band{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-radius:20px;overflow:hidden}
+.band{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:20px;overflow:hidden}
 .band div{padding:16px 20px 8px;color:#fff}
 .band .n{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.03em}
 .band .k{font-family:var(--mono);font-size:12px;opacity:.85;display:block;margin-bottom:8px}
 .band .d{background:var(--duken)}
 .band .t{background:var(--toi)}
 .band .b{background:var(--bota)}
-@media (max-width:700px){.band{grid-template-columns:1fr}}
+.band .s{background:var(--sport)}
+@media (max-width:900px){.band{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.band{grid-template-columns:1fr}}
 
 /* reveal */
 .reveal{padding:clamp(56px,9vw,104px) 0}
@@ -153,6 +158,7 @@ h1 em{font-style:normal;display:block}
 .field.d{background:var(--duken)}
 .field.t{background:var(--toi)}
 .field.b{background:var(--bota)}
+.field.s{background:var(--sport)}
 .field .orn{position:absolute;inset:auto 0 0 0;opacity:.22;pointer-events:none}
 .field .grid{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr;position:relative}
 .field .grid>*{min-width:0}
@@ -206,8 +212,8 @@ dt{color:var(--mute)}dd{margin:0}
   [data-rise].in{opacity:1;transform:none;filter:none}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"DARSA Solutions","legalName":"DARSA Solutions LLP","url":"https://darsa.kz/","logo":"https://darsa.kz/logo.svg","telephone":"+7 701 950 02 52","address":{"@type":"PostalAddress","addressCountry":"KZ"},"description":"DARSA Solutions LLP: iDüken runs a shop's till and stock, ToiApp gathers everything for a toi in your city, Bota is an AI agent inside 1C. Kazakhstan, tenge, Kazakh and Russian."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What happens to the till when the internet drops?","acceptedAnswer":{"@type":"Answer","text":"iDüken keeps printing receipts. They are stored on the computer and sent to the server as soon as the connection is back. The shift closes with a single total and any discrepancy is visible straight away."}},{"@type":"Question","name":"What does iDüken cost?","acceptedAnswer":{"@type":"Answer","text":"12 000 ₸ a month for one shop. Paid in tenge, under a contract with the LLP, invoiced to the company."}},{"@type":"Question","name":"I have three shops. Can I see them together?","acceptedAnswer":{"@type":"Answer","text":"Yes. Products and prices are shared, while stock and revenue are counted per shop. A salesperson sees only their own shop, the owner sees all of them, including from a phone."}},{"@type":"Question","name":"Do I have to type product names by hand?","acceptedAnswer":{"@type":"Answer","text":"No. Scan a barcode and the name is filled in from the National Product Catalogue of Kazakhstan by its NTIN code."}},{"@type":"Question","name":"Can I use ToiApp already?","acceptedAnswer":{"@type":"Answer","text":"The service is getting ready to launch. Leave your number by phone and we will call when your city opens. Vendors are better off signing up in advance."}},{"@type":"Question","name":"Will Bota connect to my 1C?","acceptedAnswer":{"@type":"Answer","text":"Bota works with the standard configurations (Accounting, Trade Management, Retail) and with customised databases. User rights stay in charge."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"DARSA Solutions","legalName":"DARSA Solutions LLP","url":"https://darsa.kz/","logo":"https://darsa.kz/logo.svg","telephone":"+7 701 950 02 52","address":{"@type":"PostalAddress","addressCountry":"KZ"},"description":"DARSA Solutions LLP: iDüken runs a shop's till and stock, ToiApp gathers everything for a toi in your city, Bota is an AI agent inside 1C, PassSport.KZ handles sports club memberships. Kazakhstan, tenge, Kazakh and Russian."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What happens to the till when the internet drops?","acceptedAnswer":{"@type":"Answer","text":"iDüken keeps printing receipts. They are stored on the computer and sent to the server as soon as the connection is back. The shift closes with a single total and any discrepancy is visible straight away."}},{"@type":"Question","name":"What does iDüken cost?","acceptedAnswer":{"@type":"Answer","text":"12 000 ₸ a month for one shop. Paid in tenge, under a contract with the LLP, invoiced to the company."}},{"@type":"Question","name":"I have three shops. Can I see them together?","acceptedAnswer":{"@type":"Answer","text":"Yes. Products and prices are shared, while stock and revenue are counted per shop. A salesperson sees only their own shop, the owner sees all of them, including from a phone."}},{"@type":"Question","name":"Do I have to type product names by hand?","acceptedAnswer":{"@type":"Answer","text":"No. Scan a barcode and the name is filled in from the National Product Catalogue of Kazakhstan by its NTIN code."}},{"@type":"Question","name":"Can I use ToiApp already?","acceptedAnswer":{"@type":"Answer","text":"The service is getting ready to launch. Leave your number by phone and we will call when your city opens. Vendors are better off signing up in advance."}},{"@type":"Question","name":"Will Bota connect to my 1C?","acceptedAnswer":{"@type":"Answer","text":"Bota works with the standard configurations (Accounting, Trade Management, Retail) and with customised databases. User rights stay in charge."}},{"@type":"Question","name":"What does PassSport.KZ cost?","acceptedAnswer":{"@type":"Answer","text":"The app is free for members, and memberships are paid for directly at the club. Basic listing and applications are free for clubs too. The app is coming soon to the App Store and Google Play, and clubs can already register at passsport.kz."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -237,6 +243,7 @@ dt{color:var(--mute)}dd{margin:0}
     <li><a href="#iduken">iDüken</a></li>
     <li><a href="#toiapp">ToiApp</a></li>
     <li><a href="#bota">Bota</a></li>
+    <li><a href="#passsport">PassSport.KZ</a></li>
     <li><a href="#faq">Questions</a></li>
   </ul></nav>
   <div class="navtools">
@@ -253,8 +260,8 @@ dt{color:var(--mute)}dd{margin:0}
 <main id="main">
 <section class="hero wrap" id="top">
   <p class="eyebrow">DARSA Solutions LLP · Kazakhstan · BIN 260940002289</p>
-  <h1>Three words.<br><em>Three programs<br>for work businesses<br>already do.</em></h1>
-  <p class="sub">A shop has to be counted. A toi has to be put together. 1C has to give an answer. We don't invent new needs, we close the ones that were already there.</p>
+  <h1>Four words.<br><em>Four programs<br>for work businesses<br>already do.</em></h1>
+  <p class="sub">A shop has to be counted. A toi has to be put together. 1C has to give an answer. A sports class has to be found near home. We don't invent new needs, we close the ones that were already there.</p>
   <div class="cta">
     <a class="btn" href="#iduken">See the products</a>
     <a class="ghost" href="tel:+77019500252">+7 701 950 02 52</a>
@@ -269,12 +276,13 @@ dt{color:var(--mute)}dd{margin:0}
     <div class="d"><span class="n">iDüken</span><span class="k">düken — shop</span></div>
     <div class="t"><span class="n">ToiApp</span><span class="k">toi — celebration</span></div>
     <div class="b"><span class="n">Bota</span><span class="k">Bota — a Kazakh name</span></div>
+    <div class="s"><span class="n">PassSport.KZ</span><span class="k">sport — memberships</span></div>
   </div>
   <svg class="oyu" style="margin-top:16px" aria-hidden="true"><rect width="100%" height="100%" fill="url(#oyu-l)"/></svg>
 </section>
 
 <section class="reveal wrap">
-  <p data-reveal>A shop has to be counted. A toi needs a venue and a host. 1C has to give an answer. Darsa does exactly that, with no extra promises.</p>
+  <p data-reveal>A shop has to be counted. A toi needs a venue and a host. 1C has to give an answer. A child needs a sports class. Darsa does exactly that, with no extra promises.</p>
 </section>
 
 <section class="field d" id="iduken">
@@ -340,6 +348,28 @@ dt{color:var(--mute)}dd{margin:0}
   </div>
 </section>
 
+<section class="field s" id="passsport">
+  <svg class="oyu tall orn" aria-hidden="true"><rect width="100%" height="100%" fill="url(#oyu-w)"/></svg>
+  <div class="wrap grid">
+    <div>
+      <h2>PassSport.KZ</h2>
+      <p class="kk">sport · club and class memberships</p>
+    </div>
+    <div>
+      <p class="pill">Coming soon to the App Store and Google Play</p>
+      <p class="lead">All your sports memberships in one app. Find a club or class nearby, apply, and check in with a QR code.</p>
+      <ul class="facts">
+        <li><strong>Clubs and classes nearby</strong><p>Swimming, football, fitness, dance, yoga, martial arts. Compare plans and reviews from people who have been there.</p></li>
+        <li><strong>The whole family in one app</strong><p>A parent manages memberships for children and relatives. Everyone has their own QR code, so a child can come to the club alone.</p></li>
+        <li><strong>Check in by QR, no plastic card</strong><p>Membership dates and payment reminders are at hand. Going on holiday? Freeze the membership.</p></li>
+        <li><strong>Clubs keep track of clients and payments</strong><p>Plans, schedules, staff permissions and analytics for the owner. The club takes payments itself, not through the app.</p></li>
+      </ul>
+      <p class="price">Clubs can join now. Basic listing and applications are <b>free</b></p>
+      <a class="btn light sm" href="https://passsport.kz/en/" rel="noopener">Open passsport.kz</a>
+    </div>
+  </div>
+</section>
+
 <section class="section wrap">
   <h2 class="sec">How work starts</h2>
   <p class="sec-lead">Three steps, no long presentations.</p>
@@ -366,6 +396,7 @@ dt{color:var(--mute)}dd{margin:0}
   <details><summary>Do I have to type product names by hand?</summary><p>No. Scan a barcode and the name is filled in from the National Product Catalogue of Kazakhstan by its NTIN code.</p></details>
   <details><summary>Can I use ToiApp already?</summary><p>The service is getting ready to launch. Leave your number by phone and we will call when your city opens. Vendors are better off signing up in advance.</p></details>
   <details><summary>Will Bota connect to my 1C?</summary><p>Bota works with the standard configurations (Accounting, Trade Management, Retail) and with customised databases. User rights stay in charge.</p></details>
+  <details><summary>What does PassSport.KZ cost?</summary><p>The app is free for members, and memberships are paid for directly at the club. Basic listing and applications are free for clubs too. The app is coming soon to the App Store and Google Play, and clubs can already register at passsport.kz.</p></details>
 </section>
 
 <section class="final" id="contacts">
@@ -388,7 +419,7 @@ dt{color:var(--mute)}dd{margin:0}
     <dt>Languages</dt><dd>Kazakh, Russian</dd>
   </dl>
   <div class="row">
-    <span>© 2026 DARSA Solutions LLP · iDüken · ToiApp · Bota</span>
+    <span>© 2026 DARSA Solutions LLP · iDüken · ToiApp · Bota · PassSport.KZ</span>
     <span><a href="#top">Back to top</a></span>
   </div>
 </footer>
