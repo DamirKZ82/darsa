@@ -30,6 +30,7 @@ LIGHT = {
     "--duken": "#c1480b",
     "--toi": "#b31c44",
     "--bota": "#0f6a52",
+    "--sport": "#1f4e8c",
     "--invert-bg": "#121216",
     "--invert-text": "#fbf9f4",
     "--invert-mute": "#b8b4ab",
@@ -47,6 +48,7 @@ DARK = {
     "--duken": "#b8460d",
     "--toi": "#9c1a3c",
     "--bota": "#0d5a46",
+    "--sport": "#1b4378",
     "--invert-bg": "#1e1c25",
     "--invert-text": "#f3f0e9",
     "--invert-mute": "#a9a49b",
@@ -124,19 +126,21 @@ a{color:inherit}
 /* hero */
 .hero{padding:clamp(32px,6vw,72px) 0 0}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 24px}
-h1{font-size:clamp(36px,7vw,72px);line-height:1;max-width:680px}
+h1{font-size:clamp(36px,7vw,72px);line-height:1;max-width:760px}
 h1 em{font-style:normal;display:block}
 .hero .sub{max-width:600px;font-size:18px;color:var(--text-2);margin:24px 0 32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
 .proof{display:flex;flex-wrap:wrap;gap:8px 24px;margin:32px 0 40px;padding:0;list-style:none;font-family:var(--mono);font-size:12px;color:var(--mute)}
-.band{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-radius:20px;overflow:hidden}
+.band{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:20px;overflow:hidden}
 .band div{padding:16px 20px 8px;color:#fff}
 .band .n{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.03em}
 .band .k{font-family:var(--mono);font-size:12px;opacity:.85;display:block;margin-bottom:8px}
 .band .d{background:var(--duken)}
 .band .t{background:var(--toi)}
 .band .b{background:var(--bota)}
-@media (max-width:700px){.band{grid-template-columns:1fr}}
+.band .s{background:var(--sport)}
+@media (max-width:900px){.band{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.band{grid-template-columns:1fr}}
 
 /* reveal */
 .reveal{padding:clamp(56px,9vw,104px) 0}
@@ -150,6 +154,7 @@ h1 em{font-style:normal;display:block}
 .field.d{background:var(--duken)}
 .field.t{background:var(--toi)}
 .field.b{background:var(--bota)}
+.field.s{background:var(--sport)}
 .field .orn{position:absolute;inset:auto 0 0 0;opacity:.22;pointer-events:none}
 .field .grid{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr;position:relative}
 .field .grid>*{min-width:0}
@@ -339,8 +344,8 @@ def field(cls, anchor, name, d):
     pill = f'\n      <p class="pill">{e(d["pill"])}</p>' if d.get("pill") else ""
     price = f'\n      <p class="price">{d["price"]}</p>' if d.get("price") else ""
     note = f'\n      <p class="note">{e(d["note"])}</p>' if d.get("note") else ""
-    href = "https://iduken.kz" if anchor == "iduken" else PHONE_HREF
-    rel = ' rel="noopener"' if anchor == "iduken" else ""
+    href = d.get("href", PHONE_HREF)
+    rel = ' rel="noopener"' if d.get("href") else ""
     facts = "\n".join(
         f'        <li><strong>{e(t)}</strong><p>{e(p)}</p></li>' for t, p in d["facts"]
     )
@@ -407,7 +412,7 @@ def render(lang):
     proof = "\n".join(f'    <li>· {e(x)}</li>' for x in c["proof"])
     band = "\n".join(
         f'    <div class="{cls}"><span class="n">{n}</span><span class="k">{e(g)}</span></div>'
-        for cls, (n, g) in zip(["d", "t", "b"], c["band"])
+        for cls, (n, g) in zip(["d", "t", "b", "s"], c["band"])
     )
     steps = "\n".join(
         f'    <li><span class="n">0{i}</span><div><h3>{e(h)}</h3><p>{e(p)}</p></div></li>'
@@ -460,6 +465,7 @@ def render(lang):
     <li><a href="#iduken">iDüken</a></li>
     <li><a href="#toiapp">ToiApp</a></li>
     <li><a href="#bota">Bota</a></li>
+    <li><a href="#passsport">PassSport.KZ</a></li>
     <li><a href="#faq">{e(c["nav_faq"])}</a></li>
   </ul></nav>
   <div class="navtools">
@@ -499,6 +505,8 @@ def render(lang):
 {field("t", "toiapp", "ToiApp", c["toiapp"])}
 
 {field("b", "bota", "Bota", c["bota"])}
+
+{field("s", "passsport", "PassSport.KZ", c["passsport"])}
 
 <section class="section wrap">
   <h2 class="sec">{e(c["steps_title"])}</h2>
