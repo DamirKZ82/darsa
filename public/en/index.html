@@ -21,7 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>(function(){try{var s=localStorage.getItem('darsa-theme');var t=s==='dark'||s==='light'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){try{var s=localStorage.getItem('darsa-theme');var t=s==='dark'||s==='light'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}
+if(window.matchMedia('(prefers-reduced-motion: no-preference)').matches){var d=document.documentElement;d.classList.add('anim');setTimeout(function(){d.classList.remove('anim');},3000);}})();</script>
 <style>
 :root{
   color-scheme:light;
@@ -149,9 +150,6 @@ h1 em{font-style:normal;display:block}
 /* reveal */
 .reveal{padding:clamp(56px,9vw,104px) 0}
 .reveal p{font-family:var(--display);font-weight:500;font-size:clamp(26px,4.4vw,44px);line-height:1.18;letter-spacing:-.03em;max-width:680px;margin:0}
-.reveal .w{color:var(--mute);opacity:.55;transition:color .7s var(--ease),opacity .7s var(--ease)}
-.reveal .w.on{color:var(--ink);opacity:1}
-@media (prefers-reduced-motion:reduce){.reveal .w{color:var(--ink);opacity:1}}
 
 /* product fields */
 .field{color:#fff;padding:clamp(40px,7vw,80px) 0;position:relative;overflow:hidden}
@@ -159,7 +157,7 @@ h1 em{font-style:normal;display:block}
 .field.t{background:var(--toi)}
 .field.b{background:var(--bota)}
 .field.s{background:var(--sport)}
-.field .orn{position:absolute;inset:auto 0 0 0;opacity:.22;pointer-events:none}
+.field .orn{position:absolute;inset:auto auto 0 0;opacity:.22;pointer-events:none}
 .field .grid{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr;position:relative}
 .field .grid>*{min-width:0}
 @media (min-width:900px){.field .grid{grid-template-columns:340px 1fr}}
@@ -196,7 +194,7 @@ details p{margin:12px 0 0;max-width:680px;color:var(--text-2)}
 
 /* final */
 .final{background:var(--invert-bg);color:var(--invert-text);padding:clamp(48px,8vw,96px) 0;position:relative;overflow:hidden}
-.final .orn{position:absolute;inset:0 0 auto 0;opacity:.16}
+.final .orn{position:absolute;inset:0 auto auto 0;opacity:.16}
 .final h2{font-size:clamp(30px,5vw,52px);line-height:1.04;max-width:680px;position:relative}
 .final p{max-width:560px;font-size:18px;color:var(--invert-mute);margin:16px 0 32px;position:relative}
 .final .cta{position:relative}
@@ -207,11 +205,48 @@ footer a:hover{color:var(--ink)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-family:var(--mono);font-size:12px;margin:0 0 24px}
 dt{color:var(--mute)}dd{margin:0}
 
-@media (prefers-reduced-motion:no-preference){
-  [data-rise]{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
-  [data-rise].in{opacity:1;transform:none;filter:none}
+/* анимации: public/anim.js */
+.orn{width:calc(100% + 120px)}
+.anim .hero h1,.anim .hero .eyebrow,.anim .hero .sub,.anim .hero .cta,.anim .hero .proof,.anim .band,.anim .hero .oyu{visibility:hidden}
+/* запас, чтобы маска не срезала Й, Ү, Қ; высота блока при этом не меняется */
+.ln-mask{position:relative!important;top:-.16em;padding-block:.16em;margin-bottom:-.32em}
+.ch-mask{padding-block:.16em;margin-block:-.16em}
+@media (prefers-reduced-motion:no-preference){.btn,.btn:hover,.btn:active{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal .w{opacity:1!important}}
+html.lenis,
+html.lenis body {
+  height: auto;
 }
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-keyboard],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+html.lenis{scroll-behavior:auto}
 </style>
+<script defer src="/vendor/gsap.min.js?v=3d1bea37"></script>
+<script defer src="/vendor/ScrollTrigger.min.js?v=b5bb3606"></script>
+<script defer src="/vendor/SplitText.min.js?v=7b299a6b"></script>
+<script defer src="/vendor/lenis.min.js?v=b5f3866e"></script>
+<script defer src="/anim.js?v=8abc68ef"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"DARSA Solutions","legalName":"DARSA Solutions LLP","url":"https://darsa.kz/","logo":"https://darsa.kz/logo.svg","telephone":"+7 701 950 02 52","address":{"@type":"PostalAddress","addressCountry":"KZ"},"description":"DARSA Solutions LLP: iDüken runs a shop's till and stock, ToiApp gathers everything for a toi in your city, Bota is an AI agent inside 1C, PassSport.KZ handles sports club memberships. Kazakhstan, tenge, Kazakh and Russian."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What happens to the till when the internet drops?","acceptedAnswer":{"@type":"Answer","text":"iDüken keeps printing receipts. They are stored on the computer and sent to the server as soon as the connection is back. The shift closes with a single total and any discrepancy is visible straight away."}},{"@type":"Question","name":"What does iDüken cost?","acceptedAnswer":{"@type":"Answer","text":"12 000 ₸ a month for one shop. Paid in tenge, under a contract with the LLP, invoiced to the company."}},{"@type":"Question","name":"I have three shops. Can I see them together?","acceptedAnswer":{"@type":"Answer","text":"Yes. Products and prices are shared, while stock and revenue are counted per shop. A salesperson sees only their own shop, the owner sees all of them, including from a phone."}},{"@type":"Question","name":"Do I have to type product names by hand?","acceptedAnswer":{"@type":"Answer","text":"No. Scan a barcode and the name is filled in from the National Product Catalogue of Kazakhstan by its NTIN code."}},{"@type":"Question","name":"Can I use ToiApp already?","acceptedAnswer":{"@type":"Answer","text":"The service is getting ready to launch. Leave your number by phone and we will call when your city opens. Vendors are better off signing up in advance."}},{"@type":"Question","name":"Will Bota connect to my 1C?","acceptedAnswer":{"@type":"Answer","text":"Bota works with the standard configurations (Accounting, Trade Management, Retail) and with customised databases. User rights stay in charge."}},{"@type":"Question","name":"What does PassSport.KZ cost?","acceptedAnswer":{"@type":"Answer","text":"The app is free for members, and memberships are paid for directly at the club. Basic listing and applications are free for clubs too. The app is coming soon to the App Store and Google Play, and clubs can already register at passsport.kz."}}]}</script>
 </head>
@@ -426,7 +461,6 @@ dt{color:var(--mute)}dd{margin:0}
 
 <script>
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
   var KEY = 'darsa-theme';
 
@@ -466,29 +500,6 @@ dt{color:var(--mute)}dd{margin:0}
       t.appendChild(s);
       if (i < words.length - 1) t.appendChild(document.createTextNode(' '));
     });
-    if (reduce) { t.querySelectorAll('.w').forEach(function(s){ s.classList.add('on'); }); }
-    else {
-      var wo = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if (!e.isIntersecting) return;
-          var spans = Array.prototype.slice.call(t.querySelectorAll('.w'));
-          var idx = spans.indexOf(e.target);
-          setTimeout(function(){ e.target.classList.add('on'); }, idx * 55);
-          wo.unobserve(e.target);
-        });
-      }, { rootMargin: '-20% 0px -35% 0px' });
-      t.querySelectorAll('.w').forEach(function(s){ wo.observe(s); });
-    }
-  }
-
-  /* scroll reveal */
-  if (!reduce) {
-    var els = document.querySelectorAll('.field .grid > *, .steps li, .final h2, .final p, .band');
-    els.forEach(function(el){ el.setAttribute('data-rise',''); });
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    els.forEach(function(el){ io.observe(el); });
   }
 })();
 </script>
