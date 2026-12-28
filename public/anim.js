@@ -59,8 +59,12 @@
       }, 0.1)
       .from('.hero .sub, .hero .cta, .hero .proof', { y: 20, opacity: 0, stagger: 0.1 }, 0.5);
 
+    // Пауза нужна, только если блок виден сразу; докрутили до него сами — не ждём.
+    var wait = function (sel, sec) {
+      return document.querySelector(sel).getBoundingClientRect().top < innerHeight * 0.98 ? sec : 0;
+    };
     gsap.from('.band div', {
-      yPercent: 101, duration: 0.9, ease: 'power3.out', stagger: 0.09, delay: 0.7,
+      yPercent: 101, duration: 0.9, ease: 'power3.out', stagger: 0.09, delay: wait('.band', 0.7),
       scrollTrigger: { trigger: '.band', start: 'top 98%', once: true }
     });
 
@@ -70,7 +74,7 @@
       gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
     });
     gsap.set('.hero .oyu', { opacity: 0 });
-    gsap.timeline({ delay: 0.9, scrollTrigger: { trigger: '.hero .oyu', start: 'top 98%', once: true } })
+    gsap.timeline({ delay: wait('.hero .oyu', 0.9), scrollTrigger: { trigger: '.hero .oyu', start: 'top 98%', once: true } })
       .to('.hero .oyu', { opacity: 1, duration: 0.3 })
       .to(strokes, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' }, 0);
     showHero();
