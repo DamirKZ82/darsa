@@ -5,6 +5,7 @@
 Править тексты — в content.py, разметку и стили — здесь.
 """
 
+import hashlib
 import html
 import json
 import os
@@ -145,9 +146,6 @@ h1 em{font-style:normal;display:block}
 /* reveal */
 .reveal{padding:clamp(56px,9vw,104px) 0}
 .reveal p{font-family:var(--display);font-weight:500;font-size:clamp(26px,4.4vw,44px);line-height:1.18;letter-spacing:-.03em;max-width:680px;margin:0}
-.reveal .w{color:var(--mute);opacity:.55;transition:color .7s var(--ease),opacity .7s var(--ease)}
-.reveal .w.on{color:var(--ink);opacity:1}
-@media (prefers-reduced-motion:reduce){.reveal .w{color:var(--ink);opacity:1}}
 
 /* product fields */
 .field{color:#fff;padding:clamp(40px,7vw,80px) 0;position:relative;overflow:hidden}
@@ -155,7 +153,7 @@ h1 em{font-style:normal;display:block}
 .field.t{background:var(--toi)}
 .field.b{background:var(--bota)}
 .field.s{background:var(--sport)}
-.field .orn{position:absolute;inset:auto 0 0 0;opacity:.22;pointer-events:none}
+.field .orn{position:absolute;inset:auto auto 0 0;opacity:.22;pointer-events:none}
 .field .grid{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr;position:relative}
 .field .grid>*{min-width:0}
 @media (min-width:900px){.field .grid{grid-template-columns:340px 1fr}}
@@ -192,7 +190,7 @@ details p{margin:12px 0 0;max-width:680px;color:var(--text-2)}
 
 /* final */
 .final{background:var(--invert-bg);color:var(--invert-text);padding:clamp(48px,8vw,96px) 0;position:relative;overflow:hidden}
-.final .orn{position:absolute;inset:0 0 auto 0;opacity:.16}
+.final .orn{position:absolute;inset:0 auto auto 0;opacity:.16}
 .final h2{font-size:clamp(30px,5vw,52px);line-height:1.04;max-width:680px;position:relative}
 .final p{max-width:560px;font-size:18px;color:var(--invert-mute);margin:16px 0 32px;position:relative}
 .final .cta{position:relative}
@@ -203,19 +201,27 @@ footer a:hover{color:var(--ink)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-family:var(--mono);font-size:12px;margin:0 0 24px}
 dt{color:var(--mute)}dd{margin:0}
 
-@media (prefers-reduced-motion:no-preference){
-  [data-rise]{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
-  [data-rise].in{opacity:1;transform:none;filter:none}
-}
+/* анимации: public/anim.js */
+.orn{width:calc(100% + 120px)}
+.anim .hero h1,.anim .hero .eyebrow,.anim .hero .sub,.anim .hero .cta,.anim .hero .proof,.anim .band,.anim .hero .oyu{visibility:hidden}
+/* запас, чтобы маска не срезала Й, Ү, Қ; высота блока при этом не меняется */
+.ln-mask{position:relative!important;top:-.16em;padding-block:.16em;margin-bottom:-.32em}
+.ch-mask{padding-block:.16em;margin-block:-.16em}
+@media (prefers-reduced-motion:no-preference){.btn,.btn:hover,.btn:active{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal .w{opacity:1!important}}
+__LENIS__
+html.lenis{scroll-behavior:auto}
 """
 
 HEAD_SCRIPT = """(function(){try{var s=localStorage.getItem('darsa-theme');\
 var t=s==='dark'||s==='light'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');\
-document.documentElement.setAttribute('data-theme',t);}catch(e){}})();"""
+document.documentElement.setAttribute('data-theme',t);}catch(e){}
+if(window.matchMedia('(prefers-reduced-motion: no-preference)').matches){\
+var d=document.documentElement;d.classList.add('anim');\
+setTimeout(function(){d.classList.remove('anim');},3000);}})();"""
 
 BODY_SCRIPT = """
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
   var KEY = 'darsa-theme';
 
@@ -255,29 +261,6 @@ BODY_SCRIPT = """
       t.appendChild(s);
       if (i < words.length - 1) t.appendChild(document.createTextNode(' '));
     });
-    if (reduce) { t.querySelectorAll('.w').forEach(function(s){ s.classList.add('on'); }); }
-    else {
-      var wo = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-          if (!e.isIntersecting) return;
-          var spans = Array.prototype.slice.call(t.querySelectorAll('.w'));
-          var idx = spans.indexOf(e.target);
-          setTimeout(function(){ e.target.classList.add('on'); }, idx * 55);
-          wo.unobserve(e.target);
-        });
-      }, { rootMargin: '-20% 0px -35% 0px' });
-      t.querySelectorAll('.w').forEach(function(s){ wo.observe(s); });
-    }
-  }
-
-  /* scroll reveal */
-  if (!reduce) {
-    var els = document.querySelectorAll('.field .grid > *, .steps li, .final h2, .final p, .band');
-    els.forEach(function(el){ el.setAttribute('data-rise',''); });
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    els.forEach(function(el){ io.observe(el); });
   }
 })();
 """
@@ -334,6 +317,21 @@ def head_tags():
     if GA_ID:
         out.append(GTAG.replace("__ID__", GA_ID))
     return ("\n".join(out) + "\n") if out else ""
+
+
+def read_public(path):
+    with open(os.path.join(PUBLIC, path), encoding="utf-8") as f:
+        return f.read()
+
+
+def script(path):
+    """Тег скрипта с хешем в адресе: после правки браузер не возьмёт старый файл."""
+    v = hashlib.sha256(read_public(path).encode("utf-8")).hexdigest()[:8]
+    return f'<script defer src="/{path}?v={v}"></script>'
+
+
+SCRIPTS = ["vendor/gsap.min.js", "vendor/ScrollTrigger.min.js",
+           "vendor/SplitText.min.js", "vendor/lenis.min.js", "anim.js"]
 
 
 def e(s):
@@ -426,9 +424,11 @@ def render(lang):
     )
     dl = "\n    ".join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k, v in c["footer"])
 
+    scripts = "\n".join(script(p) for p in SCRIPTS)
     css = (CSS.replace("__LIGHT__", tokens(LIGHT))
               .replace("__DARK__", tokens(DARK))
-              .replace("__DARK_MEDIA__", tokens(DARK, "    ")))
+              .replace("__DARK_MEDIA__", tokens(DARK, "    "))
+              .replace("__LENIS__", read_public("vendor/lenis.css").strip()))
 
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -452,6 +452,7 @@ def render(lang):
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>{HEAD_SCRIPT}</script>
 <style>{css}</style>
+{scripts}
 {jsonld(lang, c)}
 </head>
 <body>
